@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axiom</title>
+<meta name="description" content="Axiom is a language for describing a system: its sets, functions and parts. The checker marks a wrong line while you type. The same text can render an interface, a roadmap or a 3D part.">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="canvas.css">
+<link rel="stylesheet" href="model.css">
+<script>try { if (localStorage.getItem('axiom-colour') === 'on') document.documentElement.setAttribute('data-colour', ''); } catch (e) {}</script>
+</head>
+<body>
+
+<header class="bar" data-bar>
+<a class="home" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M22.67 55.80L6.68 55.80L6.68 52.90L34.11 8.20L50.10 8.20L50.10 11.10L32.52 39.75L42.67 39.75L42.67 47.25L27.92 47.25Z"/><path d="M13.90 11.10L13.90 8.20L29.89 8.20L57.32 52.90L57.32 55.80L41.33 55.80Z"/></svg>axiom</a>
+<nav aria-label="Page">
+<a class="quiet more" href="#tour">Tour</a>
+<a class="quiet more" href="#editor">Editor</a>
+<a class="quiet more roomy" href="#solids">3D</a>
+<a class="quiet" href="docs/">Docs</a>
+<a class="quiet more" href="play/">Play</a>
+<button type="button" class="pb" data-colour-toggle aria-pressed="false" aria-label="Colour"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/><path class="full" d="M12 3a9 9 0 0 0 0 18Z"/></svg><span class="word">Colour</span></span></button>
+<a class="pb" href="#install"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Install</span></a>
+</nav>
+</header>
+
+<section class="hero" id="top">
+<svg class="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M22.67 55.80L6.68 55.80L6.68 52.90L34.11 8.20L50.10 8.20L50.10 11.10L32.52 39.75L42.67 39.75L42.67 47.25L27.92 47.25Z"/><path d="M13.90 11.10L13.90 8.20L29.89 8.20L57.32 52.90L57.32 55.80L41.33 55.80Z"/></svg>
+<canvas data-logo aria-hidden="true"></canvas>
+<h1><span>Write it.</span> <span>Check it.</span></h1>
+<div class="hero-foot">
+<p>Axiom is a language for describing a system: its sets, functions and parts. The checker marks a wrong line while you type. The same text can render an interface, a roadmap or a 3D part.</p>
+<nav class="hero-links" aria-label="Live demos and language ideas"><a href="#ui">Interface</a><a href="#roadmap">Roadmap</a><a href="#solids">3D model</a><a href="#ideas">Language ideas</a></nav>
+<a class="down" href="#stage" aria-label="Read on"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M7 13l5 5 5-5"/></svg></a>
+</div>
+</section>
+
+<section class="stage" id="stage" aria-label="A text in Axiom and the object it says">
+<canvas data-fog aria-hidden="true"></canvas>
+<div class="text">
+<div class="file"><span data-file>gears.axiom</span><button type="button" class="pb" data-next><span class="label">Next<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7l5 5-5 5"/></svg></span></button></div>
+<div class="edit"><pre data-back aria-hidden="true"></pre><textarea data-text spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="The text of the object. Change it and the object follows."></textarea></div>
+<p class="says" data-says aria-live="polite"></p>
+</div>
+</section>
+
+<main id="about">
+<p class="statement">A <b>set</b> lists the values you allow. A <b>contract</b> says what goes in, what comes out and what a function may touch. The <b>checker</b> holds every line to them.</p>
+
+<section class="demo" id="ui" aria-labelledby="ui-title">
+<h2 id="ui-title">Render an interface</h2>
+<article class="step">
+<div class="about">
+<p>Define components, arrange them, then map them to HTML. The preview updates as you edit.</p>
+<p>Try renaming <code>Machines</code> or changing the badge tone from <code>good</code> to <code>bad</code>. The buttons in the preview do nothing.</p>
+</div>
+<div class="ui-workbench" data-ui-workbench><div class="bench-toolbar" role="group" aria-label="Demo panels"><button type="button" data-panel-button="code" aria-pressed="true" aria-controls="ui-source">Code</button><button type="button" data-panel-button="preview" aria-pressed="true" aria-controls="ui-preview">Preview</button><label class="bench-resize">Split <input type="range" min="30" max="70" value="49" data-bench-split aria-label="Preview width" aria-valuetext="Preview 49%"></label><span class="bench-status" role="status" data-preview-state></span></div><div class="bench-layout" data-bench-layout><figure class="code" data-play data-file="board.axiom" id="ui-source" data-inline-diagnostics><figcaption><span>board.axiom</span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="57" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="board.axiom, a text in Axiom. Change it and the checker answers.">// Arrange the components.
+Column Board {
+    Row Head {
+        gap = lg
+        Title &quot;Machines&quot;
+        Button &quot;Check all&quot;
+    }
+    Row &quot;Build server&quot; {
+        Badge &quot;reachable&quot; {
+            tone = good
+        }
+        Button &quot;Repair&quot; {
+            enabled = off
+        }
+    }
+}
+
+// Define components without tying them to HTML.
+Space = {sm, md, lg}
+Tone = {plain, good, bad}
+Switch = {on, off}
+Column {
+    gap: Space = md
+}
+Row {
+    gap: Space = sm
+}
+Title
+Badge {
+    tone: Tone = plain
+}
+Button {
+    enabled: Switch = on
+}
+Destination
+Words
+
+// Map the components to HTML.
+Destination Html {
+    Column = '&lt;div style=&quot;display: grid; gap: $gap&quot;&gt;$children&lt;/div&gt;'
+    Row = '&lt;div style=&quot;display: flex; align-items: center; gap: $gap&quot;&gt;$children&lt;/div&gt;'
+    Title = '&lt;h1&gt;$name&lt;/h1&gt;'
+    Badge = '&lt;span class=&quot;badge&quot; style=&quot;color: $tone&quot;&gt;$name&lt;/span&gt;'
+    Button = '&lt;button$enabled&gt;$name&lt;/button&gt;'
+    Words Space {
+        sm = &quot;8px&quot;, md = &quot;16px&quot;, lg = &quot;32px&quot;
+    }
+    Words Tone {
+        plain = &quot;inherit&quot;, good = &quot;#8fdcae&quot;, bad = &quot;#ff7a98&quot;
+    }
+    Words enabled {
+        on = &quot;&quot;, off = &quot; disabled&quot;
+    }
+    Words escape {
+        &quot;&amp;&quot; = &quot;&amp;amp;&quot;, &quot;&lt;&quot; = &quot;&amp;lt;&quot;, &quot;\&quot;&quot; = &quot;&amp;quot;&quot;
+    }
+}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure><div class="bench-split" aria-hidden="true"></div><div class="ui bench-preview" id="ui-preview" data-ui><div class="bench-preview-head"><span>HTML</span><div class="bench-zoom" role="group" aria-label="Preview zoom"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><output data-zoom-value aria-label="Preview scale">100%</output><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="fit" aria-label="Fit artboard to preview">Fit</button></div></div><div class="bench-canvas" data-bench-canvas><div class="bench-artboard" data-bench-artboard><iframe sandbox title="board.axiom, rendered as HTML" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;html{color-scheme:dark}body{margin:0;padding:20px;background:#111316;color:#f2f2f2;font:14px/1.45 ui-sans-serif,system-ui,sans-serif}h1{margin:0;font-size:22px;font-weight:650}.badge{padding:2px 10px;border-radius:999px;font-size:12px;background:color-mix(in srgb,currentColor 16%,transparent)}button{padding:6px 14px;border:1px solid #3a3a3a;border-radius:8px;background:#1b1b1d;color:inherit;font:inherit}button:disabled{opacity:.45}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div style=&quot;display: grid; gap: 16px&quot;&gt;&lt;div style=&quot;display: flex; align-items: center; gap: 32px&quot;&gt;&lt;h1&gt;Machines&lt;/h1&gt;
+&lt;button&gt;Check all&lt;/button&gt;&lt;/div&gt;
+&lt;div style=&quot;display: flex; align-items: center; gap: 8px&quot;&gt;&lt;span class=&quot;badge&quot; style=&quot;color: #8fdcae&quot;&gt;reachable&lt;/span&gt;
+&lt;button disabled&gt;Repair&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe></div></div><div class="bench-preview-notes" data-notes aria-live="polite"></div></div></div></div>
+</article>
+</section>
+
+<section class="demo" id="roadmap" aria-labelledby="roadmap-title">
+<h2 id="roadmap-title">Project roadmap</h2>
+<article class="step">
+<div class="about">
+<p>Write where the project is now, the target, and which step uses which. Axiom works out the steps between them and marks each one done, next or waiting.</p>
+<p>Set <code>preview = done</code> in <code>now</code> to unblock <code>Publish</code>. In your own project, <code>axiom deltas</code> reads the same model.</p>
+</div>
+<figure class="code" data-play data-file="roadmap.axiom"><figcaption><span>roadmap.axiom</span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="25" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="roadmap.axiom, a text in Axiom. Change it and the checker answers.">Status = {todo, done}
+Release {
+    server: Status
+    preview: Status
+    publish: Status
+}
+
+now Release {
+    server = done, preview = todo, publish = todo
+}
+target Release Demo {
+    server = done, preview = done, publish = done
+
+    Release Serve {
+        server = done
+    }
+    Release Preview {
+        preview = done
+        uses Serve
+    }
+    Release Publish {
+        publish = done
+        uses Preview
+    }
+}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure><div class="roadmap" data-roadmap><p class="roadmap-title">Project status</p><div data-roadmap-steps aria-live="polite"><ul><li><div class="roadmap-row"><span>Demo</span><span class="roadmap-status" data-state="next">Next</span></div><ul><li><div class="roadmap-row"><span>Serve</span><span class="roadmap-status" data-state="done">Done</span></div></li><li><div class="roadmap-row"><span>Preview</span><span class="roadmap-status" data-state="next">Next</span></div><p class="roadmap-after">After Serve</p></li><li><div class="roadmap-row"><span>Publish</span><span class="roadmap-status" data-state="later">Waiting</span></div><p class="roadmap-after">After Preview</p></li></ul></li></ul></div></div>
+</article>
+</section>
+
+<section class="tour" id="tour" aria-labelledby="tour-title">
+<h2 id="tour-title">The language in seven steps</h2>
+
+<article class="step">
+<div class="about">
+<span class="no">01</span>
+<h3>Sets and allowed values</h3>
+<p><span data-lines="1 5">Name a set of allowed values</span> or <span data-lines="6">put the set on the field itself</span>. Try changing <code>retries</code> from <code>7</code> to <code>3</code>.</p>
+</div>
+<figure class="code" data-play data-file="desk.axiom"><figcaption><span>desk.axiom</span><span class="switch" role="group" aria-label="Surface"><button type="button" class="pb" data-surface="braces" aria-pressed="true" aria-label="Nested"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2.5c0 1.5-.8 2.5-2 2.5 1.2 0 2 1 2 2.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5.8 2.5 2 2.5-1.2 0-2 1-2 2.5V17c0 2-1 3-3 3M12 12h0"/></svg><span class="word">Nested</span></span></button><button type="button" class="pb" data-surface="indent" aria-pressed="false" aria-label="Indent"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 11h9M12 16h8M17 6h0"/></svg><span class="word">Indent</span></span></button><button type="button" class="pb" data-surface="lines" aria-pressed="false" aria-label="Stream"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M8 10h12M8 14h8M4 18h6"/></svg><span class="word">Stream</span></span></button></span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="desk.axiom, a text in Axiom. Change it and the checker answers.">Port = {hdmi, usbC, aux, usbA}
+
+project Desk {
+    config setup {
+        plugged: Port = hdmi
+        retries: {0, 1, 2, 3} = 7
+    }
+}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="error" data-start="127" data-end="128"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM12 7.5v5.5M12 16.5h0"/></svg><span>6:33 error [invalid-value] Value does not belong to the declared set for retries.</span></li></ul></figure>
+</article>
+
+<article class="step">
+<div class="about">
+<span class="no">02</span>
+<h3>A pattern is a set</h3>
+<p><span data-lines="1 2">A regular expression names the set of every text it matches</span>, so it works wherever a set does. Here <span data-lines="7">the accent is one digit short</span>: add a digit and the error goes.</p>
+</div>
+<figure class="code" data-play data-file="shop.axiom"><figcaption><span>shop.axiom</span><span class="switch" role="group" aria-label="Surface"><button type="button" class="pb" data-surface="braces" aria-pressed="true" aria-label="Nested"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2.5c0 1.5-.8 2.5-2 2.5 1.2 0 2 1 2 2.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5.8 2.5 2 2.5-1.2 0-2 1-2 2.5V17c0 2-1 3-3 3M12 12h0"/></svg><span class="word">Nested</span></span></button><button type="button" class="pb" data-surface="indent" aria-pressed="false" aria-label="Indent"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 11h9M12 16h8M17 6h0"/></svg><span class="word">Indent</span></span></button><button type="button" class="pb" data-surface="lines" aria-pressed="false" aria-label="Stream"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M8 10h12M8 14h8M4 18h6"/></svg><span class="word">Stream</span></span></button></span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="9" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="shop.axiom, a text in Axiom. Change it and the checker answers.">Email = regex&quot;^[^@ ]+@[^@ ]+\.[a-z]+$&quot;
+ColorHex = regex&quot;^#[0-9a-f]{6}$&quot;
+
+project Shop {
+    config contact {
+        support: Email = &quot;help@example.org&quot;
+        accent: ColorHex = &quot;#86d9e&quot;
+    }
+}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="error" data-start="180" data-end="188"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM12 7.5v5.5M12 16.5h0"/></svg><span>7:28 error [invalid-value] Value does not belong to the declared set for accent.</span></li></ul></figure>
+</article>
+
+<article class="step">
+<div class="about">
+<span class="no">03</span>
+<h3>Function contracts</h3>
+<p>A contract names the <span data-lines="1">input</span>, <span data-lines="3">possible results</span>, and <span data-lines="2">allowed effects</span>. Write effects after <code>!</code>. Use an empty set when the function has none.</p>
+</div>
+<figure class="code" data-play data-file="save.axiom"><figcaption><span>save.axiom</span><span class="switch" role="group" aria-label="Surface"><button type="button" class="pb" data-surface="braces" aria-pressed="true" aria-label="Nested"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2.5c0 1.5-.8 2.5-2 2.5 1.2 0 2 1 2 2.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5.8 2.5 2 2.5-1.2 0-2 1-2 2.5V17c0 2-1 3-3 3M12 12h0"/></svg><span class="word">Nested</span></span></button><button type="button" class="pb" data-surface="indent" aria-pressed="false" aria-label="Indent"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 11h9M12 16h8M17 6h0"/></svg><span class="word">Indent</span></span></button><button type="button" class="pb" data-surface="lines" aria-pressed="false" aria-label="Stream"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M8 10h12M8 14h8M4 18h6"/></svg><span class="word">Stream</span></span></button></span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="save.axiom, a text in Axiom. Change it and the checker answers.">Draft
+effect Storage
+SaveResult = {saved, invalid, unavailable}
+
+save: Draft -&gt; SaveResult ! {Storage}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure>
+</article>
+
+<article class="step">
+<div class="about">
+<span class="no">04</span>
+<h3>Cases and missing inputs</h3>
+<p>Write <span data-lines="6-8">a case for each value</span> in <span data-lines="1 5">the input set</span>. This example shows a missing case as open. Full exhaustiveness checking is still in design.</p>
+</div>
+<figure class="code" data-play data-file="signal.axiom"><figcaption><span>signal.axiom</span><span class="switch" role="group" aria-label="Surface"><button type="button" class="pb" data-surface="braces" aria-pressed="true" aria-label="Nested"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2.5c0 1.5-.8 2.5-2 2.5 1.2 0 2 1 2 2.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5.8 2.5 2 2.5-1.2 0-2 1-2 2.5V17c0 2-1 3-3 3M12 12h0"/></svg><span class="word">Nested</span></span></button><button type="button" class="pb" data-surface="indent" aria-pressed="false" aria-label="Indent"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 11h9M12 16h8M17 6h0"/></svg><span class="word">Indent</span></span></button><button type="button" class="pb" data-surface="lines" aria-pressed="false" aria-label="Stream"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M8 10h12M8 14h8M4 18h6"/></svg><span class="word">Stream</span></span></button></span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="11" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="signal.axiom, a text in Axiom. Change it and the checker answers.">Port = {hdmi, usbC, aux, usbA}
+
+project Desk {
+    namespace Signal {
+        kind: Port -&gt; {picture, sound, data} ! {} = {
+            hdmi =&gt; picture
+            usbC =&gt; picture
+            aux =&gt; sound
+        }
+    }
+}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li><li data-kind="open" data-start="84" data-end="88"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12h8"/></svg><span>5:15 open: usbA</span></li></ul></figure>
+</article>
+
+<article class="step">
+<div class="about">
+<span class="no">05</span>
+<h3>Components and dependencies</h3>
+<p><span data-lines="5 6 10">A project groups components.</span> Each component can name its <span data-lines="7">dependencies</span>, <span data-lines="11-14">settings</span> and <span data-lines="16">operations</span>.</p>
+</div>
+<figure class="code" data-play data-file="notes.axiom"><figcaption><span>notes.axiom</span><span class="switch" role="group" aria-label="Surface"><button type="button" class="pb" data-surface="braces" aria-pressed="true" aria-label="Nested"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2.5c0 1.5-.8 2.5-2 2.5 1.2 0 2 1 2 2.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5.8 2.5 2 2.5-1.2 0-2 1-2 2.5V17c0 2-1 3-3 3M12 12h0"/></svg><span class="word">Nested</span></span></button><button type="button" class="pb" data-surface="indent" aria-pressed="false" aria-label="Indent"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 11h9M12 16h8M17 6h0"/></svg><span class="word">Indent</span></span></button><button type="button" class="pb" data-surface="lines" aria-pressed="false" aria-label="Stream"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M8 10h12M8 14h8M4 18h6"/></svg><span class="word">Stream</span></span></button></span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="18" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="notes.axiom, a text in Axiom. Change it and the checker answers.">Draft
+effect Storage
+SaveResult = {saved, invalid, unavailable}
+
+project Notes {
+    component Web {
+        uses Api
+    }
+
+    component Api {
+        config {
+            maxLength: Natural = 2000
+            retries: {0, 1, 2, 3} = 3
+        }
+
+        save: Draft -&gt; SaveResult ! {Storage}
+    }
+}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure>
+</article>
+
+<article class="step">
+<div class="about">
+<span class="no">06</span>
+<h3>Three ways to write the same text</h3>
+<p>Nested syntax uses braces. Indented syntax uses a colon and the indentation. Stream syntax uses <code>at</code> to set where the following lines belong. Switch between them above this example, or use <code>axiom view</code> in the terminal. All three are one text: <code>axiom fmt</code> stores the nested one.</p>
+</div>
+<figure class="code" data-play data-file="desk.axiom"><figcaption><span>desk.axiom</span><span class="switch" role="group" aria-label="Surface"><button type="button" class="pb" data-surface="braces" aria-pressed="true" aria-label="Nested"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2.5c0 1.5-.8 2.5-2 2.5 1.2 0 2 1 2 2.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5.8 2.5 2 2.5-1.2 0-2 1-2 2.5V17c0 2-1 3-3 3M12 12h0"/></svg><span class="word">Nested</span></span></button><button type="button" class="pb" data-surface="indent" aria-pressed="false" aria-label="Indent"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 11h9M12 16h8M17 6h0"/></svg><span class="word">Indent</span></span></button><button type="button" class="pb" data-surface="lines" aria-pressed="false" aria-label="Stream"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M8 10h12M8 14h8M4 18h6"/></svg><span class="word">Stream</span></span></button></span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="desk.axiom, a text in Axiom. Change it and the checker answers.">Port = {hdmi, usbC, aux, usbA}
+
+project Desk {
+    config setup {
+        plugged: Port = hdmi
+        spare: Port
+    }
+}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="information" data-start="103" data-end="108"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM12 11v5.5M12 7.5h0"/></svg><span>6:9 information [open-configuration] Configuration is not evaluated: unassigned value.</span></li><li data-kind="open" data-start="103" data-end="108"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12h8"/></svg><span>6:9 open: hdmi, usbC, aux, usbA</span></li></ul></figure>
+</article>
+
+<article class="step">
+<div class="about">
+<span class="no">07</span>
+<h3>References between values</h3>
+<p><span data-lines="9">Reference a value from another field.</span> <code>axiom verify</code> <span data-lines="5">looks it up</span> and checks it against <span data-lines="1 9">the receiving field's set</span>.</p>
+</div>
+<figure class="code" data-play data-file="page.axiom"><figcaption><span>page.axiom</span><span class="switch" role="group" aria-label="Surface"><button type="button" class="pb" data-surface="braces" aria-pressed="true" aria-label="Nested"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2.5c0 1.5-.8 2.5-2 2.5 1.2 0 2 1 2 2.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5.8 2.5 2 2.5-1.2 0-2 1-2 2.5V17c0 2-1 3-3 3M12 12h0"/></svg><span class="word">Nested</span></span></button><button type="button" class="pb" data-surface="indent" aria-pressed="false" aria-label="Indent"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 11h9M12 16h8M17 6h0"/></svg><span class="word">Indent</span></span></button><button type="button" class="pb" data-surface="lines" aria-pressed="false" aria-label="Stream"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M8 10h12M8 14h8M4 18h6"/></svg><span class="word">Stream</span></span></button></span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="11" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="page.axiom, a text in Axiom. Change it and the checker answers.">Space = {0, 4, 8, 16}
+
+project Page {
+    config shape {
+        gap: Space = 8
+    }
+
+    config button {
+        pad: Space = -&gt; shape.gap
+    }
+}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure>
+</article>
+
+</section>
+
+<section class="tour" id="editor" aria-labelledby="editor-title">
+<h2 id="editor-title">The editor</h2>
+
+<article class="step">
+<div class="about">
+<span class="no">08</span>
+<h3>Edit a workflow as a graph</h3>
+<p><code>axiom serve</code> opens a folder in the browser. The editor draws a function's <span data-lines="10 11" data-node="trigger">input</span>, <span data-lines="11 13" data-node="action">calls</span> and <span data-lines="12 13" data-node="end">results</span> as nodes. An unhandled outcome has an open port.</p>
+<p>Delete <code>declined =&gt; refused</code>, then drag the open port onto <code>refused</code>. The editor writes the case back into the source.</p>
+</div>
+<figure class="code" data-play data-file="shop.axiom"><figcaption><span>shop.axiom</span><span class="switch" role="group" aria-label="Surface"><button type="button" class="pb" data-surface="braces" aria-pressed="true" aria-label="Nested"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2.5c0 1.5-.8 2.5-2 2.5 1.2 0 2 1 2 2.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5.8 2.5 2 2.5-1.2 0-2 1-2 2.5V17c0 2-1 3-3 3M12 12h0"/></svg><span class="word">Nested</span></span></button><button type="button" class="pb" data-surface="indent" aria-pressed="false" aria-label="Indent"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 11h9M12 16h8M17 6h0"/></svg><span class="word">Indent</span></span></button><button type="button" class="pb" data-surface="lines" aria-pressed="false" aria-label="Stream"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M8 10h12M8 14h8M4 18h6"/></svg><span class="word">Stream</span></span></button></span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="15" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="shop.axiom, a text in Axiom. Change it and the checker answers.">Order = {small, large}
+Payment = {paid, declined}
+Result = {shipped, refused, waiting}
+effect Bank
+effect Post
+
+charge: Order -&gt; Payment ! {Bank}
+ship: Order -&gt; {shipped, waiting} ! {Post}
+
+handle: Order -&gt; Result ! {Bank, Post} = {
+    order in Order =&gt; match charge(order): Payment {
+        declined =&gt; refused
+        paid =&gt; return ship(order)
+    }
+}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure><div class="canvas" data-canvas aria-label="shop.axiom as a workflow"></div>
+</article>
+
+<article class="step">
+<div class="about">
+<span class="no">09</span>
+<h3>Show a value in the editor</h3>
+<p>Each value is drawn as its type says: <span data-lines="4">a colour as a swatch</span>, <span data-lines="2 6">a member of a set as the members of the set</span>. Pick a member to enter its value in the source. In the editor the same appears while the pointer rests on the name.</p>
+</div>
+<figure class="code" data-play data-file="look.axiom"><figcaption><span>look.axiom</span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="look.axiom, a text in Axiom. Change it and the checker answers.">Colour
+Tone = {plain, loud, quiet}
+
+accent: Colour = &quot;#86d9ea&quot;
+
+tone: Tone = loud</textarea></div><div class="rows" data-drawn="shown" aria-live="polite"><div class="row"><span class="name">accent</span><span class="type">Colour</span><span class="swatch" style="background:#86d9ea"></span><span class="value">#86d9ea</span></div><div class="row"><span class="name">tone</span><span class="type">Tone</span><span class="pick" role="group" aria-label="tone"><button type="button" data-put="plain" data-of="1" aria-pressed="false">plain</button><button type="button" data-put="loud" data-of="1" aria-pressed="true">loud</button><button type="button" data-put="quiet" data-of="1" aria-pressed="false">quiet</button></span></div></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure>
+</article>
+
+<article class="step">
+<div class="about">
+<span class="no">10</span>
+<h3>Agent activity beside the source</h3>
+<p>The editor shows where agents report they are working and marks changed lines. If it guesses who changed a file, it adds a question mark.</p>
+<p><code>axiom say --hook</code> can report the tool and file without sending the command or prompt.</p>
+</div>
+<figure class="code">
+<figcaption><span>what the editor lists</span></figcaption>
+<pre class="shell"><span aria-hidden="true">$ </span>axiom say "Writes the docs" \
+    --as wren --for Ada \
+    --on work.axiom:155</pre>
+<div class="heard">
+<p class="group"><span>Agents</span><span>2</span></p>
+<p class="owner">Ada</p>
+<div class="agent"><span class="who">wren</span><span class="when">now</span><span class="doing">Writes the docs</span><span class="where">work.axiom:155</span></div>
+<div class="agent"><span class="who">Claude 3f2a</span><span class="when">12 s</span><span class="doing">Edits</span><span class="where">roadmap.axiom</span></div>
+<p class="group"><span>Changes</span></p>
+<div class="change"><span class="path">work.axiom</span><span class="when">now</span><span class="size">+3 -1</span><span class="from">wren?</span></div>
+<div class="change"><span class="path">roadmap.axiom</span><span class="when">12 s</span><span class="size">+1</span><span class="from">Claude 3f2a?</span></div>
+</div>
+<p class="foot">Sample activity. The homepage is not connected to running agents.</p>
+</figure>
+</article>
+
+</section>
+
+<section class="tour" id="solids" aria-labelledby="solids-title">
+<h2 id="solids-title">3D models</h2>
+
+<article class="step">
+<div class="about">
+<span class="no">11</span>
+<h3>Build a 3D part with sets</h3>
+<p>Use <code>|</code> to join solids, <code>&amp;</code> to keep their overlap, and <code>\</code> to cut one from another. This example adds a hub to a plate and cuts three holes.</p>
+<p>Change a dimension to redraw the part. Click a face to find its shape in the code, or drag to rotate. See the <a href="docs/solids/">list of shapes</a>.</p>
+</div>
+<figure class="code" data-play data-file="mount.axiom"><figcaption><span>mount.axiom</span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="25" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="mount.axiom, a text in Axiom. Change it and the checker answers.">Box plate {
+    wide = 72
+    deep = 36
+    high = 6
+    round = 2
+}
+
+Cylinder hub {
+    radius = 10
+    high = 20
+}
+
+Cylinder hole {
+    radius = 4
+    high = 40
+    x = -24
+}
+
+Row holes {
+    part = hole
+    count = 3
+    x = 24
+}
+
+mount: Solid = (plate | hub) \ holes</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure><div class="model" data-model aria-label="mount.axiom as a solid"></div>
+</article>
+</section>
+
+<section class="language-design" id="ideas" aria-labelledby="ideas-title">
+<header class="design-intro">
+  <span class="design-status">In design</span>
+  <h2 id="ideas-title">Where the language could go</h2>
+  <p>These proposals are not features of the playground. The aim is to describe the result once and make choices about rendering, scheduling and reliability explicit.</p>
+  <p class="design-baseline"><strong>In the source tree:</strong> the core has finite probability tables and a software error-correction primitive for effect inputs. It does not yet assign redundancy automatically, schedule across machines or compile general Axiom programs to native kernels.</p>
+</header>
+
+<article class="design-feature" id="bit-errors" aria-labelledby="bit-errors-title">
+  <div class="design-copy">
+    <span class="design-number">01 / RELIABILITY</span>
+    <h3 id="bit-errors-title">Protect the bits that matter</h3>
+    <p>A flipped bit does not always matter. Rounding can hide a change in the low bits, while a flip in a sign or exponent bit can change the result by orders of magnitude. Measure the effect before spending extra memory or compute where it won’t help.</p>
+    <ol>
+      <li>Run a reference case and record the outputs at function boundaries.</li>
+      <li>Replay the same inputs with a seeded bit flip before a read or write. Change one thing per run.</li>
+      <li>Compare the final output to the reference. Record how often it differs and by how much. Mark crashes and invalid outputs separately.</li>
+      <li>Add protection at the boundaries that matter, then repeat the experiment. Correct where possible; detect and stop before committing a result you can’t trust.</li>
+    </ol>
+    <p>For an encoded word, an extended Hamming code can correct one flipped bit and detect two. That does not protect code that computed the wrong value before encoding it. For an external write, validate first; retry only if the destination can recognise the same request and avoid a duplicate.</p>
+  </div>
+  <figure class="fault-demo">
+    <figcaption>
+      <strong>Bit-flip heatmap</strong>
+      <span>Worked example · not a benchmark</span>
+    </figcaption>
+    <p>Input bytes: 16, 18, 25, 59. Cap at 63, then round to the nearest multiple of 8. Flip one bit at one boundary in each run.</p>
+    <table>
+      <caption>Largest absolute output change across the four inputs</caption>
+      <thead><tr><th scope="col">Bit</th><th scope="col">Before<br>cap</th><th scope="col">Before<br>round</th><th scope="col">After<br>round</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td class="impact-none">0</td><td class="impact-none">0</td><td class="impact-low">1</td></tr>
+        <tr><th scope="row">2</th><td class="impact-low">8</td><td class="impact-low">8</td><td class="impact-low">4</td></tr>
+        <tr><th scope="row">5</th><td class="impact-mid">32</td><td class="impact-mid">32</td><td class="impact-mid">32</td></tr>
+        <tr><th scope="row">7</th><td class="impact-mid">48</td><td class="impact-high">128</td><td class="impact-high">128</td></tr>
+      </tbody>
+    </table>
+    <details><summary>Follow one flip</summary>
+      <p>For input 25, the reference output is 24. Flipping bit 0 before rounding makes the input 24, so the result still matches. Flipping it after rounding changes the output to 25.</p>
+    </details>
+    <p class="fault-next">A viewer could open any cell to compare the two runs, jump to the read or write, and show where the difference first appears.</p>
+  </figure>
+</article>
+
+<div class="design-grid">
+  <article id="parallel">
+    <span class="design-number">02 / EXECUTION</span>
+    <h3>Parallel work, one commit</h3>
+    <p>Build a dependency graph from the data each step reads and writes. Run steps side by side when they don’t depend on each other. A worker can read a snapshot and prepare a result; before publishing it, the owner checks that the input versions still match and commits in the same atomic step. If a version changed, recompute or stop. Reading a value back after writing it doesn’t prevent a race.</p>
+  </article>
+  <article id="load-balancing">
+    <span class="design-number">03 / SCHEDULING</span>
+    <h3>Send the work to the right worker</h3>
+    <p>Schedule only on workers that meet the task’s memory, device and data-access needs. Prefer a worker that already has the inputs; otherwise weigh queue time against the cost of moving the data. Retry pure work elsewhere when a worker drops out. Keep external writes with the component responsible for committing them.</p>
+  </article>
+  <article id="native-ui">
+    <span class="design-number">04 / RENDERING</span>
+    <h3>One interface, different renderers</h3>
+    <p>The <a href="#ui">live demo</a> maps Axiom to HTML. A future renderer could map the same components and states to a canvas or to shaders: intersect shapes for clipping, subtract shapes for cutouts, and use the same geometry for hit-testing. A canvas renderer would still need focus, keyboard controls and an accessibility tree.</p>
+  </article>
+  <article id="performance">
+    <span class="design-number">05 / COMPILATION</span>
+    <h3>From a contract to a loop</h3>
+    <p>Lower operations over sets and arrays into loops with known bounds. If the compiler can show that iterations write to separate cells, it can choose SIMD, CPU threads or a GPU kernel. The backend must respect the program’s rules for overflow, rounding and effect order. Start with one array kernel and compare results and timings against a scalar version.</p>
+  </article>
+  <article id="interop">
+    <span class="design-number">06 / BOUNDARIES</span>
+    <h3>Use the right syntax for the job</h3>
+    <p>The source checker already understands regex constraints and can hold tagged source from other languages. That does not make the tagged source executable. The next step is to give adapters explicit input, output and effect contracts, so Axiom knows what can cross each boundary.</p>
+  </article>
+  <article id="probability">
+    <span class="design-number">07 / OUTCOMES</span>
+    <h3>Say what might happen</h3>
+    <p>A set says which outcomes are allowed. A distribution says how much weight each outcome gets. A side effect says what the operation can change outside its result. Keep the three separate: a write can be deterministic, and a random computation can have no external effects.</p>
+  </article>
+</div>
+</section>
+
+</main>
+
+<section class="closing" id="install" aria-labelledby="install-title">
+<div class="closing-main">
+<div class="get">
+<h2 id="install-title">Install</h2>
+<p class="note">CLI and VS Code downloads are not public. You can try Axiom in the <a href="play/">browser playground</a>.</p>
+<p class="note">Axiom is in development and the source repository is private. We plan to publish the source by the end of 2026 under MIT or Apache 2.0. The license is not yet final.</p>
+</div>
+
+<div class="then">
+<h2>Then</h2>
+<ul class="first">
+<li><code>axiom check .</code><span>every file of the folder, read together</span></li>
+<li><code>axiom verify .</code><span>values held to their sets, arrows followed</span></li>
+<li><code>axiom fmt .</code><span>the one stored form</span></li>
+<li><code>axiom view desk.axiom --as lines</code><span>the same text as a stream</span></li>
+<li><code>axiom gen api.axiom --to typescript</code><span>its sets and contracts as TypeScript or Rust</span></li>
+<li><code>axiom serve</code><span>the editor in the browser: text, canvas, solids and what agents do</span></li>
+</ul>
+<p class="note">More in the <a href="docs/">docs</a>, or try a text in the <a href="play/">playground</a>.</p>
+</div>
+</div>
+
+<footer class="end">
+<a class="home" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M22.67 55.80L6.68 55.80L6.68 52.90L34.11 8.20L50.10 8.20L50.10 11.10L32.52 39.75L42.67 39.75L42.67 47.25L27.92 47.25Z"/><path d="M13.90 11.10L13.90 8.20L29.89 8.20L57.32 52.90L57.32 55.80L41.33 55.80Z"/></svg>axiom</a>
+<nav aria-label="More"><a href="docs/">Docs</a><a href="play/">Playground</a><a href="#tour">Tour</a><a href="#install">Source release</a><a href="https://github.com/axiomlanguage/axiom"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="flex:none;margin-inline-end:6px"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08C4.78 11.31 2.9 10.63 2.9 7.56c0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.67 7.67 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.67 3.95.29.25.55.74.55 1.48v2.22c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a></nav>
+<span>axiom 0.6.0, in design</span>
+</footer>
+</section>
+
+<script src="engine.js" defer></script>
+<script src="site.js" defer></script>
+<script type="module" src="play.js"></script>
+<script type="module" src="draw.js"></script>
+<script type="module" src="ui.js"></script>
+<script type="module" src="roadmap.js"></script>
+<script type="module" src="nodes.js"></script>
+<script type="module" src="solids.js"></script>
+<script type="module" src="read.js"></script>
+<script type="module" src="logo.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files and imports · Axiom</title>
+<meta name="description" content="Each file has its own names; an import brings a name from another file.">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/docs.css">
+<link rel="stylesheet" href="/canvas.css">
+<link rel="stylesheet" href="/model.css">
+<script>try { if (localStorage.getItem('axiom-colour') === 'on') document.documentElement.setAttribute('data-colour', ''); } catch (e) {}</script>
+</head>
+<body class="docs">
+
+<header class="bar" data-bar data-solid>
+<a class="home" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M22.67 55.80L6.68 55.80L6.68 52.90L34.11 8.20L50.10 8.20L50.10 11.10L32.52 39.75L42.67 39.75L42.67 47.25L27.92 47.25Z"/><path d="M13.90 11.10L13.90 8.20L29.89 8.20L57.32 52.90L57.32 55.80L41.33 55.80Z"/></svg>axiom</a>
+<nav aria-label="Page">
+<a class="quiet" href="/docs/" aria-current="page">Docs</a>
+<a class="quiet more" href="/play/">Play</a>
+<button type="button" class="pb" data-colour-toggle aria-pressed="false" aria-label="Colour"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/><path class="full" d="M12 3a9 9 0 0 0 0 18Z"/></svg><span class="word">Colour</span></span></button>
+<a class="pb" href="/#install"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Install</span></a>
+</nav>
+</header>
+
+<div class="shell">
+<nav class="side" aria-label="Docs"><p>Start</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/start/">Install and a first file</a></li></ul><p>Language</p><ul><li><a href="/docs/sets/">Sets</a></li><li><a href="/docs/contracts/">Contracts</a></li><li><a href="/docs/cases/">Cases</a></li><li><a href="/docs/parts/">Parts</a></li><li><a href="/docs/pointers/">Pointers</a></li><li><a href="/docs/files/" aria-current="page">Files and imports</a></li><li><a href="/docs/surfaces/">Two surfaces</a></li><li><a href="/docs/solids/">Solids</a></li></ul><p>Tools</p><ul><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/editor/">The editor</a></li></ul><p>In design</p><ul><li><a href="/docs/stamp/">Stamps and signing</a></li></ul></nav>
+<main class="doc">
+<p class="crumb">Docs <span aria-hidden="true">/</span> Language</p>
+<h1>Files and imports</h1>
+<p>Each file has its own names. Two files in one folder do not see each other's declarations; a name comes from another file through an import.</p>
+<p><code>api.axiom</code>:</p>
+<pre class="plain">Draft
+effect Storage
+SaveResult = {saved, invalid, unavailable}
+
+component Api {
+    save: Draft -> SaveResult ! {Storage}
+}</pre>
+<p><code>web.axiom</code>:</p>
+<pre class="plain">import { Api } from &quot;./api.axiom&quot;
+
+component Web {
+    uses Api
+}</pre>
+<p>Everything declared at the top of a file can be imported. There is no word for exporting.</p>
+<h2 id="other-names">Other names</h2>
+<p>An import can give a name another name, or bring a whole file under one name.</p>
+<pre class="plain">import { Api as Backend, SaveResult } from &quot;./api.axiom&quot;
+import * as Backend from &quot;./api.axiom&quot;</pre>
+<h2 id="how-files-are-read">How files are read</h2>
+<p><code>axiom check file.axiom</code> reads that file and what it imports, and nothing beside it. <code>axiom check .</code> reads every file of the folder. An import cannot leave the folder that is checked.</p>
+<p>The texts on these pages are checked one at a time, so the two files above are shown without an answer.</p>
+<nav class="turn" aria-label="More"><a href="/docs/pointers/"><span>Before</span>Pointers</a><a class="next" href="/docs/surfaces/"><span>Next</span>Two surfaces</a></nav>
+</main>
+</div>
+
+<footer>
+<span>axiom 0.6.0, in design</span><a href="/#install">Source release</a>
+</footer>
+
+<script src="/site.js" defer></script>
+<script type="module" src="/play.js"></script>
+<script type="module" src="/draw.js"></script>
+<script type="module" src="/nodes.js"></script>
+<script type="module" src="/solids.js"></script>
+</body>
+</html>

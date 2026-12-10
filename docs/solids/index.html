@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solids · Axiom</title>
+<meta name="description" content="3D models in Axiom: a solid is a set of points, built with the operators of sets and drawn from the text.">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/docs.css">
+<link rel="stylesheet" href="/canvas.css">
+<link rel="stylesheet" href="/model.css">
+<script>try { if (localStorage.getItem('axiom-colour') === 'on') document.documentElement.setAttribute('data-colour', ''); } catch (e) {}</script>
+</head>
+<body class="docs">
+
+<header class="bar" data-bar data-solid>
+<a class="home" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M22.67 55.80L6.68 55.80L6.68 52.90L34.11 8.20L50.10 8.20L50.10 11.10L32.52 39.75L42.67 39.75L42.67 47.25L27.92 47.25Z"/><path d="M13.90 11.10L13.90 8.20L29.89 8.20L57.32 52.90L57.32 55.80L41.33 55.80Z"/></svg>axiom</a>
+<nav aria-label="Page">
+<a class="quiet" href="/docs/" aria-current="page">Docs</a>
+<a class="quiet more" href="/play/">Play</a>
+<button type="button" class="pb" data-colour-toggle aria-pressed="false" aria-label="Colour"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/><path class="full" d="M12 3a9 9 0 0 0 0 18Z"/></svg><span class="word">Colour</span></span></button>
+<a class="pb" href="/#install"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Install</span></a>
+</nav>
+</header>
+
+<div class="shell">
+<nav class="side" aria-label="Docs"><p>Start</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/start/">Install and a first file</a></li></ul><p>Language</p><ul><li><a href="/docs/sets/">Sets</a></li><li><a href="/docs/contracts/">Contracts</a></li><li><a href="/docs/cases/">Cases</a></li><li><a href="/docs/parts/">Parts</a></li><li><a href="/docs/pointers/">Pointers</a></li><li><a href="/docs/files/">Files and imports</a></li><li><a href="/docs/surfaces/">Two surfaces</a></li><li><a href="/docs/solids/" aria-current="page">Solids</a></li></ul><p>Tools</p><ul><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/editor/">The editor</a></li></ul><p>In design</p><ul><li><a href="/docs/stamp/">Stamps and signing</a></li></ul></nav>
+<main class="doc">
+<p class="crumb">Docs <span aria-hidden="true">/</span> Language</p>
+<h1>Solids</h1>
+<p>A solid is the set of the points it fills. So solids are put together like every other set of the language, with the same three operators.</p>
+<table><thead><tr><th>Written</th><th>Means</th></tr></thead><tbody><tr><td><code>a | b</code></td><td>the points of either: the two joined</td></tr><tr><td><code>a &amp; b</code></td><td>the points of both: what they share</td></tr><tr><td><code>a \ b</code></td><td>the points of <code>a</code> that are not in <code>b</code>: <code>b</code> cut out of <code>a</code></td></tr></tbody></table>
+<p><code>&amp;</code> and <code>\</code> hold tighter than <code>|</code>, as in every other set. The text below says a block and a ball and builds one solid with each operator.</p>
+<figure class="code" data-play data-file="sets.axiom"><figcaption><span>sets.axiom</span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="13" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="sets.axiom, a text in Axiom. Change it and the checker answers.">Box block {
+    wide = 40
+    deep = 40
+    high = 40
+}
+
+Ball ball {
+    radius = 26
+}
+
+joined: Solid = block | ball
+shared: Solid = block &amp; ball
+cut: Solid = block \ ball</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure><div class="model" data-model aria-label="sets.axiom as a solid"></div>
+<p>The row above the picture names every solid of the text; the last one is shown until another is picked. Change <code>radius</code> and the picture follows. Drag turns the solid, Shift and drag moves it, <strong>Fit</strong> shows the whole again. A click on a face selects the text of the shape it belongs to, and the caret in a part lights the faces of that part. Click a parameter under the model to select that assignment in the text. For dimensions such as <code>radius</code> and <code>high</code>, the measurement is marked on the model as well. On this page the wheel scrolls the page; with Ctrl or Cmd, or a pinch, it comes nearer.</p>
+<h2 id="shapes">Shapes</h2>
+<p>A shape is an instance: the name of its kind, a name of its own and its sizes. Lengths are millimetres, angles are degrees, and z points up. A shape stands with its middle at the origin until <code>x</code>, <code>y</code> and <code>z</code> place it.</p>
+<table><thead><tr><th>Name</th><th>Fields</th></tr></thead><tbody><tr><td><code>Box</code></td><td><code>wide</code> (along x), <code>deep</code> (y), <code>high</code> (z); <code>round</code>, the radius of its edges</td></tr><tr><td><code>Cylinder</code></td><td><code>radius</code>, <code>high</code>; <code>round</code>; <code>along</code>, the axis it lies along (<code>x</code>, <code>y</code> or <code>z</code>; <code>z</code> when not said)</td></tr><tr><td><code>Ball</code></td><td><code>radius</code></td></tr><tr><td><code>Cone</code></td><td><code>radius</code> (its base), <code>top</code> (its other end, 0 for a point), <code>high</code>; <code>along</code></td></tr></tbody></table>
+<p>A size can refer to another part's field directly, for example <code>radius = sleeve.radius</code>. In the editor, rest the pointer on the name of an instance to give it its own view. The sliders edit numeric literals without replacing references or expressions. A constraint such as <code>high: Height = 14</code> with <code>Height = {10, 14, 18}</code> limits the slider to those values.</p>
+<h2 id="a-solid-made-from-another">A solid made from another</h2>
+<p>These five name the solid they are made from in <code>part</code>. <code>part</code> takes an expression, so <code>part = a | b</code> mirrors both.</p>
+<table><thead><tr><th>Name</th><th>Fields</th></tr></thead><tbody><tr><td><code>Move</code></td><td><code>part</code>; <code>x</code>, <code>y</code>, <code>z</code></td></tr><tr><td><code>Turn</code></td><td><code>part</code>; <code>x</code>, <code>y</code>, <code>z</code>: degrees about each axis, x first, through the origin</td></tr><tr><td><code>Row</code></td><td><code>part</code>, <code>count</code>; <code>x</code>, <code>y</code>, <code>z</code>: the step from one copy to the next</td></tr><tr><td><code>Ring</code></td><td><code>part</code>, <code>count</code>; <code>about</code>: the axis the copies stand around (<code>z</code> when not said)</td></tr><tr><td><code>Mirror</code></td><td><code>part</code>, <code>across</code>: the part and its image on the other side</td></tr></tbody></table>
+<figure class="code" data-play data-file="plate.axiom"><figcaption><span>plate.axiom</span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="33" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="plate.axiom, a text in Axiom. Change it and the checker answers.">Box plate {
+    wide = 80
+    deep = 50
+    high = 6
+    round = 2
+}
+
+Cylinder hole {
+    radius = 2.6
+    high = 20
+    x = 30
+    y = 16
+}
+
+Mirror pair {
+    part = hole
+    across = x
+}
+
+Mirror holes {
+    part = pair
+    across = y
+}
+
+Cylinder pin {
+    radius = -&gt; hole.radius
+    high = 24
+    x = -&gt; hole.x
+    y = -&gt; hole.y
+    z = 9
+}
+
+pinned: Solid = (plate \ holes) | pin</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure><div class="model" data-model aria-label="plate.axiom as a solid"></div>
+<p><code>Solid</code> is the set of all solids. The annotation <code>: Solid</code> on the last line lets the editor show the value before every name in it resolves.</p>
+<h2 id="materials-and-lights">Materials and lights</h2>
+<p>A face is drawn as what it is made of. A <code>Material</code> says it, and a shape or a solid made from another names it in <code>material</code>:</p>
+<figure class="code" data-play data-file="painted.axiom"><figcaption><span>painted.axiom</span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="39" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="painted.axiom, a text in Axiom. Change it and the checker answers.">Material steel {
+    colour = &quot;#aeb4bd&quot;
+    metal = 1
+    rough = 0.35
+}
+
+Material paint {
+    colour = &quot;#c0392b&quot;
+    rough = 0.4
+}
+
+Light sun {
+    x = 120
+    y = -160
+    z = 220
+    colour = &quot;#fff4e0&quot;
+}
+
+Box plate {
+    wide = 80
+    deep = 50
+    high = 6
+    round = 2
+    material = steel
+}
+
+Ball knob {
+    radius = 12
+    z = 12
+    material = paint
+}
+
+Cylinder hole {
+    radius = 5
+    high = 20
+    x = 28
+}
+
+lamp: Solid = (plate | knob) \ hole</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure><div class="model" data-model aria-label="painted.axiom as a solid"></div>
+<table><thead><tr><th>Name</th><th>Fields</th></tr></thead><tbody><tr><td><code>Material</code></td><td><code>colour</code>, a text like <code>&quot;#c0392b&quot;</code>; <code>metal</code>, from 0 to 1; <code>rough</code>, from 0 (a mirror) to 1 (chalk), 0.5 when not said; <code>glow</code>, how much it shines by itself</td></tr><tr><td><code>Light</code></td><td><code>x</code>, <code>y</code>, <code>z</code>: where it stands; <code>colour</code>; <code>strength</code>, 1 when not said</td></tr></tbody></table>
+<p>A shape wears its own material. A solid made from another hands its material to the shapes in it that name none. The wall a cut leaves wears the material of what was cut, unless the cutter names one. A shape without a material is drawn in the ink of the page.</p>
+<p>A light shines from where it stands at the middle of the solid. The first light of the text throws the shadow; up to four are drawn. A text without a light is lit from over the shoulder of whoever looks.</p>
+<p>A size that follows another is a <a href="/docs/pointers/">pointer</a>. The pin above points at the hole for its radius and its place: change <code>radius</code> or <code>x</code> of the hole and the pin follows.</p>
+<p><code>Box</code>, <code>Solid</code> and the other names are known only where a text declares nothing under them. A text with its own <code>Box</code> keeps it.</p>
+<h2 id="the-picture">The picture</h2>
+<p><code>axiom serve</code> draws the solid of the open file as the third side of its picture, <strong>Model</strong>; the views on this page are that view. For every point of the picture a ray asks the tree of the solid how far away it is, on the graphics card. No mesh is made, so a cut is exact at every zoom. A point asks only the shapes near it, so a solid of many hundred shapes still turns.</p>
+<p>Under the picture stand the name of the solid, the size of the box it stands in and what could not be read: a size left open, a name that is no solid, a solid made of itself. Take <code>high</code> out of the plate above to see such a note. It is a note of the picture, not a finding of <code>axiom check</code>.</p>
+<h2 id="what-is-open">What is open</h2>
+<ul>
+<li>No file for a printer or for another CAD system is written yet. STL and 3MF need a mesh, which this drawing never makes; STEP needs exact faces written down.</li>
+<li>Nothing is drawn flat and pushed out. Every solid starts from the four shapes above.</li>
+<li><code>round</code> rounds the edges of one shape. The edge a cut or a join leaves cannot be rounded.</li>
+<li>There is no arithmetic over sizes. <code>radius = -> hole.radius</code> follows a size; <code>hole.radius + 1</code> cannot be said, so a clearance is written as its own number.</li>
+<li>A solid stands on nothing: no ground takes its shadow. No picture is laid on a face, nothing is of glass, and a light shines every way.</li>
+<li>Every length is a millimetre. There is no set for a length yet.</li>
+<li>The fields of a shape are not checked by the language: <code>Box</code> with a field <code>depth</code> is a note under the picture, not a finding in the text.</li>
+</ul>
+<nav class="turn" aria-label="More"><a href="/docs/surfaces/"><span>Before</span>Two surfaces</a><a class="next" href="/docs/commands/"><span>Next</span>Commands</a></nav>
+</main>
+</div>
+
+<footer>
+<span>axiom 0.6.0, in design</span><a href="/#install">Source release</a>
+</footer>
+
+<script src="/site.js" defer></script>
+<script type="module" src="/play.js"></script>
+<script type="module" src="/draw.js"></script>
+<script type="module" src="/nodes.js"></script>
+<script type="module" src="/solids.js"></script>
+</body>
+</html>

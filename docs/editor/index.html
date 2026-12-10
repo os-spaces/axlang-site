@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The editor · Axiom</title>
+<meta name="description" content="axiom serve opens an editor for one folder in the browser: text, workflows and what agents do.">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/docs.css">
+<link rel="stylesheet" href="/canvas.css">
+<link rel="stylesheet" href="/model.css">
+<script>try { if (localStorage.getItem('axiom-colour') === 'on') document.documentElement.setAttribute('data-colour', ''); } catch (e) {}</script>
+</head>
+<body class="docs">
+
+<header class="bar" data-bar data-solid>
+<a class="home" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M22.67 55.80L6.68 55.80L6.68 52.90L34.11 8.20L50.10 8.20L50.10 11.10L32.52 39.75L42.67 39.75L42.67 47.25L27.92 47.25Z"/><path d="M13.90 11.10L13.90 8.20L29.89 8.20L57.32 52.90L57.32 55.80L41.33 55.80Z"/></svg>axiom</a>
+<nav aria-label="Page">
+<a class="quiet" href="/docs/" aria-current="page">Docs</a>
+<a class="quiet more" href="/play/">Play</a>
+<button type="button" class="pb" data-colour-toggle aria-pressed="false" aria-label="Colour"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/><path class="full" d="M12 3a9 9 0 0 0 0 18Z"/></svg><span class="word">Colour</span></span></button>
+<a class="pb" href="/#install"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Install</span></a>
+</nav>
+</header>
+
+<div class="shell">
+<nav class="side" aria-label="Docs"><p>Start</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/start/">Install and a first file</a></li></ul><p>Language</p><ul><li><a href="/docs/sets/">Sets</a></li><li><a href="/docs/contracts/">Contracts</a></li><li><a href="/docs/cases/">Cases</a></li><li><a href="/docs/parts/">Parts</a></li><li><a href="/docs/pointers/">Pointers</a></li><li><a href="/docs/files/">Files and imports</a></li><li><a href="/docs/surfaces/">Two surfaces</a></li><li><a href="/docs/solids/">Solids</a></li></ul><p>Tools</p><ul><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/editor/" aria-current="page">The editor</a></li></ul><p>In design</p><ul><li><a href="/docs/stamp/">Stamps and signing</a></li></ul></nav>
+<main class="doc">
+<p class="crumb">Docs <span aria-hidden="true">/</span> Tools</p>
+<h1>The editor</h1>
+<pre class="term"><span class="prompt" aria-hidden="true">$ </span>axiom serve
+</pre>
+<p>serves one folder as a page at <code>http://127.0.0.1:4870/</code>. The core runs in the page, as it does on this site: on every change the text is read and checked.</p>
+<h2 id="two-views-of-one-file">Two views of one file</h2>
+<p>A file is shown nested, as a stream, or both side by side. Both views can be changed. While the text reads and has no error, the other view follows and the file is saved. While it does not, nothing is saved and the finding is marked at its place.</p>
+<h2 id="routes">Routes</h2>
+<p>The editor shows where the members of a set go. A member a case takes is marked as wired. One that no case takes is marked open, with a note such as <code>open: usbA</code>. Every project, namespace and component carries its state: nothing open and nothing touched, state kept at its ends, or open.</p>
+<h2 id="the-picture">The picture</h2>
+<p>Next to the text, the same file as boxes: every project, config, component and function is a box, nested like the text and as large as its share of it. A click on a box puts the caret at its place.</p>
+<h2 id="a-function-as-a-workflow">A function as a workflow</h2>
+<p>The picture has a second side. There every function with a body is a graph: its input is the trigger, a call is an action with one dot for each outcome, a <code>match</code> over a value is a decision, and what a branch gives is an end. A member no case takes is an open dot.</p>
+<figure class="code" data-play data-file="shop.axiom"><figcaption><span>shop.axiom</span><span class="switch" role="group" aria-label="Surface"><button type="button" class="pb" data-surface="braces" aria-pressed="true" aria-label="Nested"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2.5c0 1.5-.8 2.5-2 2.5 1.2 0 2 1 2 2.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5.8 2.5 2 2.5-1.2 0-2 1-2 2.5V17c0 2-1 3-3 3M12 12h0"/></svg><span class="word">Nested</span></span></button><button type="button" class="pb" data-surface="indent" aria-pressed="false" aria-label="Indent"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 11h9M12 16h8M17 6h0"/></svg><span class="word">Indent</span></span></button><button type="button" class="pb" data-surface="lines" aria-pressed="false" aria-label="Stream"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M8 10h12M8 14h8M4 18h6"/></svg><span class="word">Stream</span></span></button></span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="15" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="shop.axiom, a text in Axiom. Change it and the checker answers.">Order = {small, large}
+Payment = {paid, declined}
+Result = {shipped, refused, waiting}
+effect Bank
+effect Post
+
+charge: Order -&gt; Payment ! {Bank}
+ship: Order -&gt; {shipped, waiting} ! {Post}
+
+handle: Order -&gt; Result ! {Bank, Post} = {
+    order in Order =&gt; match charge(order): Payment {
+        declined =&gt; refused
+        paid =&gt; return ship(order)
+    }
+}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure><div class="canvas" data-canvas aria-label="shop.axiom as a workflow"></div>
+<p>A node names the set it takes and, in the row under its head, the set it pushes on; where that set is split, the row counts the cases and each case leaves by its own dot. The same set has the same colour on every node and wire, and a set written as <code>List(…)</code> or <code>Set(…)</code> is drawn as many: its name is underlined twice and its wire is wider. The checker does not read those two names yet; the drawing only goes by how the type is written.</p>
+<p>The canvas under this text is the editor's own, and it writes: a dot is wired to a result, an action or a step that is already there, and its case appears in the text. A strip under the canvas changes the function an action calls, what it is given and what an end gives. Each change is one place of the text; every other byte stays, and undo takes it back.</p>
+<p>The graph is read from the text every time. The editor keeps only where a node was dragged to, in the browser; this page keeps nothing. What it cannot read as a step is shown as written and never rewritten. <code>Run</code> walks through the outcomes a person picks; nothing is called.</p>
+<h2 id="a-solid-as-a-model">A solid as a model</h2>
+<p>The picture has a third side, <strong>Model</strong>. It draws one solid of the open text: the last one, which is what the text builds up to, or the one chosen in the row above the picture. Drag turns it, Shift and drag moves it, the wheel comes nearer, and a double click or <strong>Fit</strong> shows the whole again. A click on a face selects the instance of the shape it belongs to, and the caret in a part lights the faces of that part.</p>
+<p>Under the picture stand the name of the solid, the size of the box it stands in, in millimetres, and what could not be read, such as a size left open. <a href="/docs/solids/">Solids</a> lists the shapes and has the same view on a text.</p>
+<h2 id="values-on-hover">Values on hover</h2>
+<p>Rest the pointer on a name and the editor shows its value beside it, drawn as its type says: a colour as a swatch, a member of a set as a row of its members, a number of a range as a slider, a solid as a model with its sizes. Picking one writes it where the value stands. Nothing in the text asks for it; below, every value is drawn as the editor would draw it.</p>
+<figure class="code" data-play data-file="look.axiom"><figcaption><span>look.axiom</span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="look.axiom, a text in Axiom. Change it and the checker answers.">Colour
+Tone = {plain, loud, quiet}
+
+accent: Colour = &quot;#86d9ea&quot;
+
+tone: Tone = loud</textarea></div><div class="rows" data-drawn="shown" aria-live="polite"><div class="row"><span class="name">accent</span><span class="type">Colour</span><span class="swatch" style="background:#86d9ea"></span><span class="value">#86d9ea</span></div><div class="row"><span class="name">tone</span><span class="type">Tone</span><span class="pick" role="group" aria-label="tone"><button type="button" data-put="plain" data-of="1" aria-pressed="false">plain</button><button type="button" data-put="loud" data-of="1" aria-pressed="true">loud</button><button type="button" data-put="quiet" data-of="1" aria-pressed="false">quiet</button></span></div></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure>
+<p>A type is drawn by a function on it, found by what it says: one input of the type, no effects (<code>! {}</code>) and a result something draws. With <code>import Dial from &quot;./dial.jsx&quot;</code>, the function <code>dial: Angle -> Dial ! {}</code> draws every <code>Angle</code> with the component that file exports. The component is given the value, the set it has to be in and <code>change</code>; it runs alone in a frame without a network, and what it changes is written only if the set holds it. Without a function, a destination with a text for the type draws it, and without either the value is drawn by its shape. The editor runs renderers; the examples on these pages do not.</p>
+<p>The language has no word for this: <code>check</code>, <code>verify</code> and <code>fmt</code> treat the file as before. The older lines <code>show(name)</code>, <code>show Type = Name</code> and <code>@show</code> are retired: they show nothing, and <code>check</code> says so.</p>
+<h2 id="what-agents-do">What agents do</h2>
+<p>An agent tells the editor what it is doing, for whom and where:</p>
+<pre class="term"><span class="prompt" aria-hidden="true">$ </span>axiom say &quot;Writes the docs&quot; --as wren --for Ada --on work.axiom:155
+<span class="prompt" aria-hidden="true">$ </span>axiom say --leave --as wren
+</pre>
+<p>The editor lists it under the person it works for and marks the lines a change touched. What an agent says is shown as said: nothing checks it. For a change found on disk the editor names the agents that said they were on that file, as a guess with a question mark.</p>
+<p>A harness can say it for its agent. <code>axiom say --hook</code> reads what the harness hands its hook and reports the tool and the file, never a command or a prompt. It reaches an editor on the same machine and no other.</p>
+<h2 id="a-text-without-a-file">A text without a file</h2>
+<p>The playground of the editor holds a text that belongs to no file. Its address carries the text, so a link shows someone exactly what you see. The <a href="/play/">playground of this site</a> reads the same kind of link.</p>
+<h2 id="the-editor-is-described-in-axiom">The editor is described in Axiom</h2>
+<p>The look of the editor is a file in Axiom: its spaces, sizes and colours are sets, and every value of the page is held to them. Open that file in the editor and the page follows each valid change.</p>
+<nav class="turn" aria-label="More"><a href="/docs/commands/"><span>Before</span>Commands</a><a class="next" href="/docs/stamp/"><span>Next</span>Stamps and signing</a></nav>
+</main>
+</div>
+
+<footer>
+<span>axiom 0.6.0, in design</span><a href="/#install">Source release</a>
+</footer>
+
+<script src="/site.js" defer></script>
+<script type="module" src="/play.js"></script>
+<script type="module" src="/draw.js"></script>
+<script type="module" src="/nodes.js"></script>
+<script type="module" src="/solids.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts · Axiom</title>
+<meta name="description" content="Projects, components, namespaces and configs: the parts of a system and what they use.">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/docs.css">
+<link rel="stylesheet" href="/canvas.css">
+<link rel="stylesheet" href="/model.css">
+<script>try { if (localStorage.getItem('axiom-colour') === 'on') document.documentElement.setAttribute('data-colour', ''); } catch (e) {}</script>
+</head>
+<body class="docs">
+
+<header class="bar" data-bar data-solid>
+<a class="home" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M22.67 55.80L6.68 55.80L6.68 52.90L34.11 8.20L50.10 8.20L50.10 11.10L32.52 39.75L42.67 39.75L42.67 47.25L27.92 47.25Z"/><path d="M13.90 11.10L13.90 8.20L29.89 8.20L57.32 52.90L57.32 55.80L41.33 55.80Z"/></svg>axiom</a>
+<nav aria-label="Page">
+<a class="quiet" href="/docs/" aria-current="page">Docs</a>
+<a class="quiet more" href="/play/">Play</a>
+<button type="button" class="pb" data-colour-toggle aria-pressed="false" aria-label="Colour"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/><path class="full" d="M12 3a9 9 0 0 0 0 18Z"/></svg><span class="word">Colour</span></span></button>
+<a class="pb" href="/#install"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Install</span></a>
+</nav>
+</header>
+
+<div class="shell">
+<nav class="side" aria-label="Docs"><p>Start</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/start/">Install and a first file</a></li></ul><p>Language</p><ul><li><a href="/docs/sets/">Sets</a></li><li><a href="/docs/contracts/">Contracts</a></li><li><a href="/docs/cases/">Cases</a></li><li><a href="/docs/parts/" aria-current="page">Parts</a></li><li><a href="/docs/pointers/">Pointers</a></li><li><a href="/docs/files/">Files and imports</a></li><li><a href="/docs/surfaces/">Two surfaces</a></li><li><a href="/docs/solids/">Solids</a></li></ul><p>Tools</p><ul><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/editor/">The editor</a></li></ul><p>In design</p><ul><li><a href="/docs/stamp/">Stamps and signing</a></li></ul></nav>
+<main class="doc">
+<p class="crumb">Docs <span aria-hidden="true">/</span> Language</p>
+<h1>Parts, and what they use.</h1>
+<p>A system is said as parts that hold parts. A <code>project</code> is the whole, a <code>component</code> a part of it that does something, a <code>config</code> what a part is set to.</p>
+<figure class="code" data-play data-file="notes.axiom"><figcaption><span>notes.axiom</span><span class="switch" role="group" aria-label="Surface"><button type="button" class="pb" data-surface="braces" aria-pressed="true" aria-label="Nested"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2.5c0 1.5-.8 2.5-2 2.5 1.2 0 2 1 2 2.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5.8 2.5 2 2.5-1.2 0-2 1-2 2.5V17c0 2-1 3-3 3M12 12h0"/></svg><span class="word">Nested</span></span></button><button type="button" class="pb" data-surface="indent" aria-pressed="false" aria-label="Indent"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 11h9M12 16h8M17 6h0"/></svg><span class="word">Indent</span></span></button><button type="button" class="pb" data-surface="lines" aria-pressed="false" aria-label="Stream"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M8 10h12M8 14h8M4 18h6"/></svg><span class="word">Stream</span></span></button></span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="18" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="notes.axiom, a text in Axiom. Change it and the checker answers.">Draft
+effect Storage
+SaveResult = {saved, invalid, unavailable}
+
+project Notes {
+    component Web {
+        uses Api
+    }
+
+    component Api {
+        config {
+            maxLength: Natural = 2000
+            retries: {0, 1, 2, 3} = 3
+        }
+
+        save: Draft -&gt; SaveResult ! {Storage}
+    }
+}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12.5l2.8 2.8L16 9.5"/></svg><span>No language errors.</span></li></ul></figure>
+<p><code>uses</code> says that one part needs another. A name that is used and declared nowhere is reported as a reference that points nowhere yet. It is information, not an error: the other part may simply not be written.</p>
+<figure class="code" data-play data-file="notes.axiom"><figcaption><span>notes.axiom</span><span class="switch" role="group" aria-label="Surface"><button type="button" class="pb" data-surface="braces" aria-pressed="true" aria-label="Nested"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2.5c0 1.5-.8 2.5-2 2.5 1.2 0 2 1 2 2.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5.8 2.5 2 2.5-1.2 0-2 1-2 2.5V17c0 2-1 3-3 3M12 12h0"/></svg><span class="word">Nested</span></span></button><button type="button" class="pb" data-surface="indent" aria-pressed="false" aria-label="Indent"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 11h9M12 16h8M17 6h0"/></svg><span class="word">Indent</span></span></button><button type="button" class="pb" data-surface="lines" aria-pressed="false" aria-label="Stream"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M8 10h12M8 14h8M4 18h6"/></svg><span class="word">Stream</span></span></button></span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="notes.axiom, a text in Axiom. Change it and the checker answers.">project Notes {
+    component Web {
+        uses Api
+    }
+}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="information" data-start="49" data-end="52"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM12 11v5.5M12 7.5h0"/></svg><span>3:14 information [missing-reference] Missing reference: Api</span></li></ul></figure>
+<h2 id="the-kinds-of-part">The kinds of part</h2>
+<table><thead><tr><th>Word</th><th>For</th></tr></thead><tbody><tr><td><code>project</code></td><td>a whole: an application, a product, a system</td></tr><tr><td><code>component</code>, <code>service</code></td><td>a part that does something</td></tr><tr><td><code>module</code></td><td>a group of functions that belong together</td></tr><tr><td><code>namespace</code></td><td>a group that only orders names</td></tr><tr><td><code>config</code></td><td>values a part is set to</td></tr></tbody></table>
+<p>The checker reads all of them the same way: a block with a name, and a path to everything in it. <code>Notes.Api.save</code> is the function above.</p>
+<h2 id="saying-more-about-a-part">Saying more about a part</h2>
+<p><code>doc</code> holds what a reader should know, <code>todo</code> what is still to be said.</p>
+<figure class="code" data-play data-file="notes.axiom"><figcaption><span>notes.axiom</span><span class="switch" role="group" aria-label="Surface"><button type="button" class="pb" data-surface="braces" aria-pressed="true" aria-label="Nested"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2.5c0 1.5-.8 2.5-2 2.5 1.2 0 2 1 2 2.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5.8 2.5 2 2.5-1.2 0-2 1-2 2.5V17c0 2-1 3-3 3M12 12h0"/></svg><span class="word">Nested</span></span></button><button type="button" class="pb" data-surface="indent" aria-pressed="false" aria-label="Indent"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 11h9M12 16h8M17 6h0"/></svg><span class="word">Indent</span></span></button><button type="button" class="pb" data-surface="lines" aria-pressed="false" aria-label="Stream"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M8 10h12M8 14h8M4 18h6"/></svg><span class="word">Stream</span></span></button></span></figcaption><div class="edit"><pre data-back aria-hidden="true"></pre><textarea rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="notes.axiom, a text in Axiom. Change it and the checker answers.">project Notes {
+    doc &quot;Notes, kept on one machine.&quot;
+
+    component Api {
+        todo &quot;Say what happens when the storage is full.&quot;
+    }
+}</textarea></div><ul class="found" data-found aria-live="polite"><li data-kind="information" data-start="83" data-end="87"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM12 11v5.5M12 7.5h0"/></svg><span>5:9 information [open-description] Description is still open.</span></li></ul></figure>
+<nav class="turn" aria-label="More"><a href="/docs/cases/"><span>Before</span>Cases</a><a class="next" href="/docs/pointers/"><span>Next</span>Pointers</a></nav>
+</main>
+</div>
+
+<footer>
+<span>axiom 0.6.0, in design</span><a href="/#install">Source release</a>
+</footer>
+
+<script src="/site.js" defer></script>
+<script type="module" src="/play.js"></script>
+<script type="module" src="/draw.js"></script>
+<script type="module" src="/nodes.js"></script>
+<script type="module" src="/solids.js"></script>
+</body>
+</html>

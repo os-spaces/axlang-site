@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stamps and signing · Axiom</title>
+<meta name="description" content="A first line that says who approved a file, and to what. In design.">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/docs.css">
+<link rel="stylesheet" href="/canvas.css">
+<link rel="stylesheet" href="/model.css">
+<script>try { if (localStorage.getItem('axiom-colour') === 'on') document.documentElement.setAttribute('data-colour', ''); } catch (e) {}</script>
+</head>
+<body class="docs">
+
+<header class="bar" data-bar data-solid>
+<a class="home" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M22.67 55.80L6.68 55.80L6.68 52.90L34.11 8.20L50.10 8.20L50.10 11.10L32.52 39.75L42.67 39.75L42.67 47.25L27.92 47.25Z"/><path d="M13.90 11.10L13.90 8.20L29.89 8.20L57.32 52.90L57.32 55.80L41.33 55.80Z"/></svg>axiom</a>
+<nav aria-label="Page">
+<a class="quiet" href="/docs/" aria-current="page">Docs</a>
+<a class="quiet more" href="/play/">Play</a>
+<button type="button" class="pb" data-colour-toggle aria-pressed="false" aria-label="Colour"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/><path class="full" d="M12 3a9 9 0 0 0 0 18Z"/></svg><span class="word">Colour</span></span></button>
+<a class="pb" href="/#install"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Install</span></a>
+</nav>
+</header>
+
+<div class="shell">
+<nav class="side" aria-label="Docs"><p>Start</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/start/">Install and a first file</a></li></ul><p>Language</p><ul><li><a href="/docs/sets/">Sets</a></li><li><a href="/docs/contracts/">Contracts</a></li><li><a href="/docs/cases/">Cases</a></li><li><a href="/docs/parts/">Parts</a></li><li><a href="/docs/pointers/">Pointers</a></li><li><a href="/docs/files/">Files and imports</a></li><li><a href="/docs/surfaces/">Two surfaces</a></li><li><a href="/docs/solids/">Solids</a></li></ul><p>Tools</p><ul><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/editor/">The editor</a></li></ul><p>In design</p><ul><li><a href="/docs/stamp/" aria-current="page">Stamps and signing</a></li></ul></nav>
+<main class="doc">
+<p class="crumb">Docs <span aria-hidden="true">/</span> In design</p>
+<h1>Who said yes, and to what.</h1>
+<aside class="design"><span class="tag">in design</span><p>Nothing on this page is built yet. It is the design as it stands, and it may change.</p></aside>
+<p>The first line of a file may carry a stamp: who approved it, when, at which commit, the hash of the text below, and one signature over these claims.</p>
+<figure class="code"><figcaption><span>chat.axiom</span><span class="tag">in design</span></figcaption><pre data-code>@approved by &quot;ada&quot; at 2026-12-06T08:14Z commit &quot;4f1c2ab&quot; hash &quot;sha256:2bc59217&quot; sig &quot;c2lnbmVk&quot;
+
+project Chat {
+    component Channel {
+        config {
+            name: Text = &quot;dev&quot;
+        }
+    }
+}</pre></figure>
+<h2 id="what-a-stamp-reads">What a stamp reads</h2>
+<table><thead><tr><th>State</th><th>When</th></tr></thead><tbody><tr><td>approved</td><td>the signature holds and the hash is the one of the text below</td></tr><tr><td>changed</td><td>the signature holds, the text below is another one now</td></tr><tr><td>forged</td><td>the signature does not hold</td></tr><tr><td>none</td><td>there is no stamp</td></tr></tbody></table>
+<p>An edit leaves the stamp where it is; it then reads changed, and shows since when. A stamp blocks nothing. It answers one question: what happened since someone said yes.</p>
+<p>The homepage shows this with a text you can change: it compares the hash and nothing else.</p>
+<h2 id="signing-a-part">Signing a part</h2>
+<p>A file is a tree, and a part of it is a set of nodes. Signing takes a set, so it works for one node, for everything under a node, and for a set made from others.</p>
+<pre class="term"><span class="prompt" aria-hidden="true">$ </span>axiom sign --below /chat
+<span class="prompt" aria-hidden="true">$ </span>axiom sign --below /chat --exclude --below /chat/dev
+<span class="prompt" aria-hidden="true">$ </span>axiom revoke --below /chat --reason &quot;changed the channel&quot;
+</pre>
+<p>Nothing is taken back by deleting: the record of signatures only grows, and a revocation is one more line in it.</p>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>Whether every file has to carry a stamp line to be valid, and what that line holds before anyone has approved the file.</li>
+<li>Who may sign, and where the key lives.</li>
+</ul>
+<nav class="turn" aria-label="More"><a href="/docs/editor/"><span>Before</span>The editor</a><span></span></nav>
+</main>
+</div>
+
+<footer>
+<span>axiom 0.6.0, in design</span><a href="/#install">Source release</a>
+</footer>
+
+<script src="/site.js" defer></script>
+<script type="module" src="/play.js"></script>
+<script type="module" src="/draw.js"></script>
+<script type="module" src="/nodes.js"></script>
+<script type="module" src="/solids.js"></script>
+</body>
+</html>

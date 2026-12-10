@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands · Axiom</title>
+<meta name="description" content="check, verify, fmt, view, serve and say: what each command of axiom does.">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/docs.css">
+<link rel="stylesheet" href="/canvas.css">
+<link rel="stylesheet" href="/model.css">
+<script>try { if (localStorage.getItem('axiom-colour') === 'on') document.documentElement.setAttribute('data-colour', ''); } catch (e) {}</script>
+</head>
+<body class="docs">
+
+<header class="bar" data-bar data-solid>
+<a class="home" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M22.67 55.80L6.68 55.80L6.68 52.90L34.11 8.20L50.10 8.20L50.10 11.10L32.52 39.75L42.67 39.75L42.67 47.25L27.92 47.25Z"/><path d="M13.90 11.10L13.90 8.20L29.89 8.20L57.32 52.90L57.32 55.80L41.33 55.80Z"/></svg>axiom</a>
+<nav aria-label="Page">
+<a class="quiet" href="/docs/" aria-current="page">Docs</a>
+<a class="quiet more" href="/play/">Play</a>
+<button type="button" class="pb" data-colour-toggle aria-pressed="false" aria-label="Colour"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/><path class="full" d="M12 3a9 9 0 0 0 0 18Z"/></svg><span class="word">Colour</span></span></button>
+<a class="pb" href="/#install"><span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Install</span></a>
+</nav>
+</header>
+
+<div class="shell">
+<nav class="side" aria-label="Docs"><p>Start</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/start/">Install and a first file</a></li></ul><p>Language</p><ul><li><a href="/docs/sets/">Sets</a></li><li><a href="/docs/contracts/">Contracts</a></li><li><a href="/docs/cases/">Cases</a></li><li><a href="/docs/parts/">Parts</a></li><li><a href="/docs/pointers/">Pointers</a></li><li><a href="/docs/files/">Files and imports</a></li><li><a href="/docs/surfaces/">Two surfaces</a></li><li><a href="/docs/solids/">Solids</a></li></ul><p>Tools</p><ul><li><a href="/docs/commands/" aria-current="page">Commands</a></li><li><a href="/docs/editor/">The editor</a></li></ul><p>In design</p><ul><li><a href="/docs/stamp/">Stamps and signing</a></li></ul></nav>
+<main class="doc">
+<p class="crumb">Docs <span aria-hidden="true">/</span> Tools</p>
+<h1>Commands</h1>
+<p><code>axiom</code> is one program. None of its commands runs what a file says, and only <code>fmt</code> writes.</p>
+<table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>axiom check</code></td><td>reads files together and reports what is wrong or open</td></tr><tr><td><code>axiom verify</code></td><td>the strict reading: what it cannot decide, it reports</td></tr><tr><td><code>axiom fmt</code></td><td>writes files in the one stored form</td></tr><tr><td><code>axiom view</code></td><td>prints a file in another surface (formerly <code>axiom show</code>, which still answers)</td></tr><tr><td><code>axiom serve</code></td><td>the editor in the browser</td></tr><tr><td><code>axiom say</code></td><td>tells a running editor what an agent is doing</td></tr></tbody></table>
+<h2 id="check">check</h2>
+<pre class="term"><span class="prompt" aria-hidden="true">$ </span>axiom check .
+<span class="prompt" aria-hidden="true">$ </span>axiom check notes.axiom
+<span class="prompt" aria-hidden="true">$ </span>axiom check . --json
+</pre>
+<p>A finding is printed as <code>file:line:column: kind [code] message</code>. An error is something that cannot be true, such as a value outside its set. Information is something still open: a name that points nowhere yet, a block that is not closed, effects that are not said.</p>
+<table><thead><tr><th>Ends with</th><th>Means</th></tr></thead><tbody><tr><td>0</td><td>no error</td></tr><tr><td>1</td><td>at least one error</td></tr><tr><td>2</td><td>it could not read what it was given</td></tr></tbody></table>
+<h2 id="verify">verify</h2>
+<pre class="term"><span class="prompt" aria-hidden="true">$ </span>axiom verify .
+<span class="prompt" aria-hidden="true">$ </span>axiom verify model.axiom --json
+</pre>
+<p><code>verify</code> decides less and promises more. It evaluates sets, holds values to them and follows <a href="/docs/pointers/">pointers</a>. Whatever it cannot decide, such as a body, is reported as not verified instead of passed over. It ends with 0 only when nothing is wrong and nothing is undecided.</p>
+<h2 id="fmt">fmt</h2>
+<pre class="term"><span class="prompt" aria-hidden="true">$ </span>axiom fmt .
+<span class="prompt" aria-hidden="true">$ </span>axiom fmt . --check
+</pre>
+<p><code>fmt</code> changes only the layout: four spaces a level, no spaces at the end of a line, at most one empty line in a row. With <code>--check</code> it writes nothing and lists the files it would change.</p>
+<h2 id="show">show</h2>
+<pre class="term"><span class="prompt" aria-hidden="true">$ </span>axiom view notes.axiom --as lines
+<span class="prompt" aria-hidden="true">$ </span>axiom view notes.lines --from lines
+</pre>
+<p>See <a href="/docs/surfaces/">two surfaces</a>.</p>
+<h2 id="serve">serve</h2>
+<pre class="term"><span class="prompt" aria-hidden="true">$ </span>axiom serve
+<span class="prompt" aria-hidden="true">$ </span>axiom serve docs --port 8080
+</pre>
+<p>See <a href="/docs/editor/">the editor</a>.</p>
+<h2 id="say">say</h2>
+<pre class="term"><span class="prompt" aria-hidden="true">$ </span>axiom say &quot;Writes the docs&quot; --as wren --for Ada --on work.axiom:155
+<span class="prompt" aria-hidden="true">$ </span>axiom say --leave --as wren
+<span class="prompt" aria-hidden="true">$ </span>axiom say --hook
+</pre>
+<p>Tells an editor on the same machine what an agent is doing: one sentence, who it works for, and the file and line. <code>--leave</code> takes the agent off the list. <code>--hook</code> is for a harness: it reads what the harness hands its hook and says the tool and the file. <code>say</code> reads and writes no file of the folder.</p>
+<nav class="turn" aria-label="More"><a href="/docs/solids/"><span>Before</span>Solids</a><a class="next" href="/docs/editor/"><span>Next</span>The editor</a></nav>
+</main>
+</div>
+
+<footer>
+<span>axiom 0.6.0, in design</span><a href="/#install">Source release</a>
+</footer>
+
+<script src="/site.js" defer></script>
+<script type="module" src="/play.js"></script>
+<script type="module" src="/draw.js"></script>
+<script type="module" src="/nodes.js"></script>
+<script type="module" src="/solids.js"></script>
+</body>
+</html>
