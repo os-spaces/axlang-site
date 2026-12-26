@@ -2,14 +2,44 @@
 const $ = selector => document.querySelector(selector);
 const api = 'https://api.github.com/gists/' + $('#source').pathname.split('/').pop();
 const markdown = window.markdownit?.({html:false}).disable('image');
+const promptName = 'axiom-planning-prompt.txt';
+const promptMarkdown = window.markdownit?.({html:false, linkify:true, breaks:true}).disable('image');
 let files, current, preview, copyTimer;
+
+function renderPrompt(article, text) {
+  // The plain-text title precedes Markdown sections and indented examples.
+  const source = text.replace(/^AXIOM — /, '# AXIOM — ');
+  article.innerHTML = promptMarkdown.render(source);
+  const headings = [...article.querySelectorAll('h1,h2,h3')];
+  if (!headings.length) return;
+  const jump = document.createElement('select');
+  jump.id = 'sections';
+  jump.setAttribute('aria-label', 'Jump to section');
+  jump.add(new Option('Contents', ''));
+  headings.forEach((heading, index) => {
+    const prefix = heading.tagName === 'H3' ? '    ↳ ' : '';
+    jump.add(new Option(prefix + heading.textContent, index));
+    heading.tabIndex = -1;
+  });
+  jump.onchange = () => {
+    if (!jump.value) return;
+    const target = headings[jump.value];
+    target.focus({preventScroll:true});
+    target.scrollIntoView();
+    jump.value = '';
+  };
+  $('#mode').before(jump);
+}
 
 function draw() {
   const article = $('article');
   const raw = document.createElement('pre');
   raw.textContent = current.content;
   if (current.filename.endsWith('.txt')) raw.className = 'prose';
+  $('#sections')?.remove();
+  article.classList.toggle('prompt', preview === 'Prompt');
   article.replaceChildren(raw);
+  if (preview === 'Prompt') renderPrompt(article, current.content);
   if (preview === 'Markdown') article.innerHTML = markdown.render(current.content);
   if (preview === 'Graph') {
     const frame = document.createElement('iframe');
@@ -80,9 +110,10 @@ async function load() {
     cached = true;
   }
   files = Object.values(data.files);
-  const promptIndex = files.findIndex(f => f.filename === 'axiom-planning-prompt.txt');
+  const promptIndex = files.findIndex(f => f.filename === promptName);
   if (promptIndex > 0) files.unshift(files.splice(promptIndex, 1)[0]);
   for (const file of files) {
+    if (promptMarkdown && file.filename === promptName) file.format = 'Prompt';
     if (markdown && /\.md$/i.test(file.filename)) file.format = 'Markdown';
     // Only the reviewed, standalone Atlas version may run inside the sandbox.
     if (file.filename === 'atlas-graph.html' && crypto.subtle) {

@@ -42,3 +42,24 @@ iframe{width:100%;height:78vh;border:0}
  body,pre.prose{font-size:14px}
  pre{padding:12px}
 }
+
+/* Long-form specification */
+#sections{width:14ch;flex:none;font:inherit;color:inherit;background:transparent;border:1px solid #11131665;padding:5px;height:2.5em}
+.prompt{font:18px/1.65 system-ui,sans-serif;max-width:76ch}
+.prompt :is(h1,h2,h3){scroll-margin-top:100px;line-height:1.2;text-wrap:balance}
+.prompt h1{font-size:clamp(30px,3.8vw,52px);margin:.55em 0 .7em}
+.prompt h2{border-top:1px solid #11131640;padding-top:1em;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.035em}
+.prompt h3{margin-top:1.8em;font-size:1.25em;letter-spacing:-.02em}
+.prompt p{margin:1em 0}
+.prompt a{text-decoration-color:#547b78;text-decoration-thickness:2px}
+.prompt code{font: .85em/1.65 JetBrains,monospace;padding:.08em .25em}
+.prompt pre{overflow:auto;white-space:pre;margin:1.5em 0}
+.prompt pre code{display:block;white-space:inherit;background:none;padding:0;font-size:14px}
+@media(max-width:650px){
+ .prompt{font-size:16px}
+ .tools:has(#sections){flex-wrap:wrap}
+ .tools:has(#sections) #name{width:100%}
+ #sections{margin-right:auto}
+ .prompt :is(h1,h2,h3){scroll-margin-top:120px}
+}
+.prompt :is(h1,h2,h3):focus-visible{outline:2px solid #547b78;outline-offset:5px}
