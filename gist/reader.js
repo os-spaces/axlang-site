@@ -22,7 +22,9 @@ function draw() {
 }
 
 function select() {
-  const file = files.find(f => encodeURIComponent(f.filename) === location.hash.slice(1)) || files[0];
+  const file = files.find(f => encodeURIComponent(f.filename) === location.hash.slice(1))
+    || files.find(f => f.filename === 'axiom-planning-prompt.txt')
+    || files[0];
   current = file;
   $('#name').textContent = file.filename;
   $('#copy').textContent = 'Copy';
