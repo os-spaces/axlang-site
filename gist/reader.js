@@ -23,7 +23,6 @@ function draw() {
 
 function select() {
   const file = files.find(f => encodeURIComponent(f.filename) === location.hash.slice(1))
-    || files.find(f => f.filename === 'axiom-planning-prompt.txt')
     || files[0];
   current = file;
   $('#name').textContent = file.filename;
@@ -81,6 +80,8 @@ async function load() {
     cached = true;
   }
   files = Object.values(data.files);
+  const promptIndex = files.findIndex(f => f.filename === 'axiom-planning-prompt.txt');
+  if (promptIndex > 0) files.unshift(files.splice(promptIndex, 1)[0]);
   for (const file of files) {
     if (markdown && /\.md$/i.test(file.filename)) file.format = 'Markdown';
     // Only the reviewed, standalone Atlas version may run inside the sandbox.
